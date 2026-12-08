@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-03e9e72a'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -77,70 +77,13 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "social-card.jpg",
-    "revision": "d9dcfb49d75946c393db9fa0c2038c22"
-  }, {
-    "url": "pwa-maskable-512x512.png",
-    "revision": "a7a0872a97450c4d04a6d7fd47d79564"
-  }, {
-    "url": "pwa-512x512.png",
-    "revision": "0d75c6da4a4f5de6e7339ab76b100058"
-  }, {
-    "url": "pwa-192x192.png",
-    "revision": "6d8685ea646103c0bbddb17f5f4764a4"
-  }, {
-    "url": "index.html",
-    "revision": "6850694bba1710a01383a08126c376dd"
-  }, {
-    "url": "favicon.ico",
-    "revision": "302c669de2502d4191a8fdbaf2a69aa1"
-  }, {
-    "url": "favicon-32x32.png",
-    "revision": "ed1fd2d16fe2222a88c529c91abbb520"
-  }, {
-    "url": "favicon-16x16.png",
-    "revision": "42dcbda2cdf8e9173ac72604792742e8"
-  }, {
-    "url": "apple-touch-icon.png",
-    "revision": "108615dc6bfa78b7d890012a2c97e8c2"
-  }, {
-    "url": "src/assets/images/splash_chicken_onion_rings_transparent.png",
-    "revision": "d20641113401080796ed4b811026d3e4"
-  }, {
-    "url": "src/assets/images/menu_shawarma_transparent.png",
-    "revision": "22cfe15e4d8191245b9dce17cc1805c9"
-  }, {
-    "url": "src/assets/images/menu_jollof_rice_transparent.png",
-    "revision": "38b015ecfb33d5228139556a26086eb5"
-  }, {
-    "url": "src/assets/images/menu_fried_rice_transparent.png",
-    "revision": "1e72ce2cf5f484a2ce883178b1b5015b"
-  }, {
-    "url": "src/assets/images/menu_chips_transparent.png",
-    "revision": "65c9108c8897210a6b43ec3ede219578"
-  }, {
-    "url": "src/assets/images/menu_chicken_transparent.png",
-    "revision": "29728c17752a1fccdab0be7bd3a44cb0"
-  }, {
-    "url": "src/assets/images/menu_all_platter_transparent.png",
-    "revision": "b6b4a496bb608e26a11cd47af82ee8eb"
-  }, {
-    "url": "src/assets/images/gokite_logo_1796602409395.jpg",
-    "revision": "cd79050ceba21ce84496e635f5a064b1"
-  }, {
     "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
     "revision": null
   }, {
-    "url": "assets/index-Cir4X5Pz.js",
+    "url": "assets/index-B29p-_9n.js",
     "revision": null
   }, {
     "url": "assets/index-4-N3uwrQ.css",
-    "revision": null
-  }, {
-    "url": "assets/aistudio/9c0724a6e96330ad1b0286f348e62f80_46fe816f.jpg",
-    "revision": null
-  }, {
-    "url": "assets/aistudio/2c64796f300bedd01e10a04390c3ed9d_1e1fcc0f.png",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
@@ -171,7 +114,28 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "9debc63662298beceec5486410ec3311"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));
+  workbox.registerRoute(({
+    request
+  }) => request.mode === "navigate", new workbox.NetworkFirst({
+    "cacheName": "html-navigation-cache",
+    "networkTimeoutSeconds": 3,
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 5
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
+  workbox.registerRoute(({
+    url
+  }) => url.pathname.startsWith("/src/assets/images/"), new workbox.StaleWhileRevalidate({
+    "cacheName": "gokite-menu-images",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 30,
+      maxAgeSeconds: 2592000
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
