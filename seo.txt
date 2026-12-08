@@ -1,6 +1,6 @@
 {
   "title": "GoKite — Food on the go!",
-  "description": "Order Shawarma, Smoky Jollof Rice, Crispy Burgers, Chips, and Crispy Chicken with 15% off on GoKite. Fast food delivered fast.",
+  "description": "Order Shawarma, Smoky Jollof Rice, Special Fried Rice, Chips, and Crispy Chicken with 15% off on GoKite. Fast food delivered fast.",
   "image": "/social-card.jpg",
   "tags": [
     "GoKite",
@@ -8,7 +8,7 @@
     "food delivery",
     "shawarma",
     "jollof rice",
-    "crispy burger",
+    "fried rice",
     "chips",
     "chicken",
     "Nigeria"
@@ -25,6 +25,6 @@
     "image": "https://gokite.getmach.cloud/social-card.jpg",
     "applicationCategory": "FoodEstablishment",
     "operatingSystem": "All",
-    "description": "Order Shawarma, Smoky Jollof Rice, Crispy Burgers, Chips, and Crispy Chicken with 15% off on GoKite."
+    "description": "Order Shawarma, Smoky Jollof Rice, Special Fried Rice, Chips, and Crispy Chicken with 15% off on GoKite."
   }
 }
